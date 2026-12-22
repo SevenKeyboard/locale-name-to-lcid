@@ -27,8 +27,8 @@ public static partial class LocaleNameToLcid
     /// <remarks>Null selects the user default; an empty string selects the invariant locale.</remarks>
     public static bool TryGet(string? localeName, out uint lcid, uint flags = 0)
     {
-        // The numeric constant replaces AHK's exact "LOCALE_ALLOW_NEUTRAL_NAMES" token.
-        // Other values, including combinations with extra bits, remain ignored.
+        // Only this exact value is accepted.
+        // Other values, including combinations with extra bits, are ignored.
         uint nativeFlags = flags == AllowNeutralNames ? AllowNeutralNames : 0;
         lcid = NativeLocaleNameToLCID(localeName, nativeFlags);
         return lcid != 0;
